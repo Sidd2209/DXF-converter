@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DXF → DXF 2004 Converter</title>
+    <!-- Minimal, readable styles -->
+    <style>
+        :root { color-scheme: light dark; }
+        body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; padding: 0; }
+        .wrap { max-width: 720px; margin: 6rem auto; padding: 0 1rem; }
+        h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+        p.sub { color: #666; margin-top: 0; }
+        .card { border: 1px solid #ddd; border-radius: 10px; padding: 1.25rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        input[type="file"] { display: block; margin-bottom: 1rem; }
+        button { background: #0d6efd; color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1rem; cursor: pointer; font-weight: 600; }
+        button:disabled { background: #9ab7f3; cursor: not-allowed; }
+        ul.flash { list-style: none; padding: 0.5rem 0.75rem; margin: 0 0 1rem; border-radius: 8px; background: #ffe5e5; color: #8a0000; border: 1px solid #ffc1c1; }
+        .hint { font-size: 0.9rem; color: #555; }
+        .footer { margin-top: 1rem; color: #777; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <h1>DXF → DXF 2004 (AC1018)</h1>
+        <p class="sub">Upload any DXF; we will convert to R2004 and approximate SPLINE → LWPOLYLINE.</p>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <ul class="flash">
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+        <div class="card">
+            <form action="{{ url_for('convert') }}" method="post" enctype="multipart/form-data" id="convert-form">
+                <label for="file">Choose a DXF file</label>
+                <input id="file" type="file" name="file" accept=".dxf" required />
+                <button id="submit-btn" type="submit">Convert to DXF 2004</button>
+                <div class="hint">Only .dxf files are accepted. Max 32 MB.</div>
+            </form>
+        </div>
+        <div class="footer">Tip: After conversion, your download will start automatically and the server will clean up temporary files.</div>
+    </div>
+
+    <script>
+        // Small UX enhancement: disable button after submit to prevent double uploads
+        const form = document.getElementById('convert-form');
+        const btn = document.getElementById('submit-btn');
+        form.addEventListener('submit', () => {
+            btn.disabled = true;
+            btn.textContent = 'Converting…';
+        });
+    </script>
+</body>
+</html>
+
+
